@@ -1,59 +1,56 @@
-package com.finance.bondpricingengine.core;
 
-import org.junit.jupiter.api.Test;
+package com.finance.bondpricingengine.core;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
 
 class CouponCalculatorTest {
 
-    private final CouponCalculator calculator = new CouponCalculator();
+    private final CouponCalculator couponCalculator =
+            new CouponCalculator();
 
     @Test
-    void shouldCalculateSemiannualCoupon() {
+    void shouldCalculateCouponCorrectly() {
 
-        BigDecimal result = calculator.calculateCoupon(
+        BigDecimal result = couponCalculator.calculateCoupon(
                 new BigDecimal("10000"),
                 new BigDecimal("0.10"),
-                2
+                new BigDecimal("0.5")
         );
 
-        assertEquals(new BigDecimal("500.00"), result);
+        assertEquals(
+                new BigDecimal("500.00"),
+                result
+        );
     }
 
     @Test
-    void shouldCalculateQuarterlyCoupon() {
+    void shouldCalculateCouponForDifferentYearFraction() {
 
-        BigDecimal result = calculator.calculateCoupon(
+        BigDecimal result = couponCalculator.calculateCoupon(
                 new BigDecimal("10000"),
                 new BigDecimal("0.10"),
-                4
+                new BigDecimal("0.25")
         );
 
-        assertEquals(new BigDecimal("250.00"), result);
-    }
-
-    @Test
-    void shouldRejectNegativeFaceValue() {
-
-        assertThrows(IllegalArgumentException.class, () ->
-                calculator.calculateCoupon(
-                        new BigDecimal("-10000"),
-                        new BigDecimal("0.10"),
-                        2
-                )
+        assertEquals(
+                new BigDecimal("250.00"),
+                result
         );
     }
 
     @Test
-    void shouldRejectZeroPaymentFrequency() {
+    void shouldRejectNullFaceValue() {
 
-        assertThrows(IllegalArgumentException.class, () ->
-                calculator.calculateCoupon(
-                        new BigDecimal("10000"),
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> couponCalculator.calculateCoupon(
+                        null,
                         new BigDecimal("0.10"),
-                        0
+                        new BigDecimal("0.5")
                 )
         );
     }
@@ -61,11 +58,25 @@ class CouponCalculatorTest {
     @Test
     void shouldRejectNegativeCouponRate() {
 
-        assertThrows(IllegalArgumentException.class, () ->
-                calculator.calculateCoupon(
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> couponCalculator.calculateCoupon(
                         new BigDecimal("10000"),
                         new BigDecimal("-0.10"),
-                        2
+                        new BigDecimal("0.5")
+                )
+        );
+    }
+
+    @Test
+    void shouldRejectZeroYearFraction() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> couponCalculator.calculateCoupon(
+                        new BigDecimal("10000"),
+                        new BigDecimal("0.10"),
+                        BigDecimal.ZERO
                 )
         );
     }

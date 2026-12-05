@@ -1,11 +1,13 @@
 package com.finance.bondpricingengine.api.dto;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import com.finance.bondpricingengine.core.DayCountConvention;
+
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
 
 public class BondPricingRequest {
 
@@ -31,6 +33,9 @@ public class BondPricingRequest {
 
     @NotNull(message = "Annual market yield is required")
     private BigDecimal annualMarketYield;
+
+    private DayCountConvention dayCountConvention =
+            DayCountConvention.ACT_365_FIXED;
 
     public BigDecimal getFaceValue() {
         return faceValue;
@@ -78,5 +83,15 @@ public class BondPricingRequest {
 
     public void setAnnualMarketYield(BigDecimal annualMarketYield) {
         this.annualMarketYield = annualMarketYield;
+    }
+
+    public DayCountConvention getDayCountConvention() {
+        return dayCountConvention;
+    }
+
+    public void setDayCountConvention(
+            DayCountConvention dayCountConvention
+    ) {
+        this.dayCountConvention = dayCountConvention;
     }
 }
