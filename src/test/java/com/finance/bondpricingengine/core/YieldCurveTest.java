@@ -1,8 +1,8 @@
-
 package com.finance.bondpricingengine.core;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,6 +32,8 @@ class YieldCurveTest {
                 )
         );
     }
+
+   
 
     @Test
     void shouldReturnExactYieldForExistingMaturityDate() {
@@ -118,6 +120,114 @@ class YieldCurveTest {
                 )
         );
     }
+
+    
+
+    @Test
+    void shouldRejectNullValuationDate() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(
+                        null,
+                        List.of(
+                                new YieldCurvePoint(
+                                        LocalDate.of(2027, 1, 1),
+                                        new BigDecimal("0.05")
+                                )
+                        )
+                )
+        );
+    }
+
+    @Test
+    void shouldRejectNullPointsList() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(VALUATION_DATE, null)
+        );
+    }
+
+    @Test
+    void shouldRejectEmptyPointsList() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(VALUATION_DATE, List.of())
+        );
+    }
+
+    @Test
+    void shouldRejectNullPointInsideCurve() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(
+                        VALUATION_DATE,
+                        Arrays.asList(
+                                new YieldCurvePoint(
+                                        LocalDate.of(2027, 1, 1),
+                                        new BigDecimal("0.05")
+                                ),
+                                null
+                        )
+                )
+        );
+    }
+
+    @Test
+    void shouldRejectDuplicateMaturityDates() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(
+                        VALUATION_DATE,
+                        List.of(
+                                new YieldCurvePoint(
+                                        LocalDate.of(2027, 1, 1),
+                                        new BigDecimal("0.05")
+                                ),
+                                new YieldCurvePoint(
+                                        LocalDate.of(2027, 1, 1),
+                                        new BigDecimal("0.06")
+                                )
+                        )
+                )
+        );
+    }
+
+    @Test
+    void shouldRejectMaturityOnOrBeforeValuationDate() {
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(
+                        VALUATION_DATE,
+                        List.of(
+                                new YieldCurvePoint(
+                                        VALUATION_DATE,
+                                        new BigDecimal("0.05")
+                                )
+                        )
+                )
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new YieldCurve(
+                        VALUATION_DATE,
+                        List.of(
+                                new YieldCurvePoint(
+                                        LocalDate.of(2025, 12, 31),
+                                        new BigDecimal("0.05")
+                                )
+                        )
+                )
+        );
+    }
+
+    
 
     @Test
     void shouldRetrieveTreasuryYieldCurve() {
