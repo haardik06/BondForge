@@ -4,6 +4,10 @@ package com.finance.bondpricingengine.core;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+
+@Service 
 public class BondPricingService {
 
     private final CashFlowGenerator cashFlowGenerator;
@@ -30,7 +34,6 @@ public class BondPricingService {
                 new AccruedInterestCalculator();
     }
 
-    // Existing flat-yield pricing.
     public BondPricingResult priceBond(
             Bond bond,
             BigDecimal annualMarketYield

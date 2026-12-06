@@ -1,4 +1,3 @@
-
 package com.finance.bondpricingengine.api.controller;
 
 import java.math.BigDecimal;
@@ -20,6 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.finance.bondpricingengine.analytics.BondAnalyticsService;
 import com.finance.bondpricingengine.core.Bond;
 import com.finance.bondpricingengine.core.BondPricingResult;
 import com.finance.bondpricingengine.core.BondPricingService;
@@ -34,6 +34,9 @@ class BondPricingControllerTest {
 
     @MockitoBean
     private BondPricingService bondPricingService;
+
+    @MockitoBean
+    private BondAnalyticsService bondAnalyticsService;
 
     private BondPricingResult createPricingResult() {
 

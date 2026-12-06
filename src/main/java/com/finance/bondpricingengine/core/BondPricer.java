@@ -1,4 +1,3 @@
-
 package com.finance.bondpricingengine.core;
 
 import java.math.BigDecimal;
@@ -16,7 +15,6 @@ public class BondPricer {
     private final DayCountCalculator dayCountCalculator =
             new DayCountCalculator();
 
-    // Existing flat-yield pricing method.
     public BigDecimal calculatePrice(
             Bond bond,
             List<CashFlow> cashFlows,
@@ -33,7 +31,6 @@ public class BondPricer {
         );
     }
 
-    // New yield-curve pricing method.
     public BigDecimal calculatePriceUsingYieldCurve(
             Bond bond,
             List<CashFlow> cashFlows,
